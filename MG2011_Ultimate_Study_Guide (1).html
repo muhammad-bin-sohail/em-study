@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG2011 – Ultimate Exam Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75; --green-light: #E1F5EE; --green-dark: #085041;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-dark: #633806;
+    --blue: #185FA5; --blue-light: #E6F1FB; --blue-dark: #0C447C;
+    --coral: #D85A30; --coral-light: #FAECE7; --coral-dark: #993C1D;
+    --purple: #534AB7; --purple-light: #EEEDFE; --purple-dark: #3C3489;
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-dark: #04342C;
+    --gray-bg: #F8F7F4; --gray-border: #E0DED8; --text: #1a1a18; --muted: #5F5E5A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF9F6;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 50%, #085041 100%);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .exam-info {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    margin-top: 1.8rem; position: relative;
+  }
+  .exam-pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* NAV */
+  .nav-bar {
+    background: white;
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0 1.5rem;
+    display: flex; gap: 0; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 1rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--green); }
+  .nav-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 2rem 1.5rem; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* QUESTION BLOCKS */
+  .q-section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+  .q-section-subtitle {
+    color: var(--muted); font-size: 14px; margin-bottom: 2rem;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--gray-border);
+  }
+
+  .q-card {
+    background: white;
+    border: 1px solid var(--gray-border);
+    border-radius: 14px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+  .q-header {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 1.1rem 1.3rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .q-text { flex: 1; font-weight: 500; font-size: 15px; line-height: 1.5; }
+  .q-toggle {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--gray-bg); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: transform 0.3s, background 0.2s;
+    font-size: 13px;
+  }
+  .q-card.open .q-toggle { transform: rotate(180deg); background: var(--green-light); }
+
+  .q-answer {
+    display: none;
+    padding: 0 1.3rem 1.3rem 1.3rem;
+    padding-left: calc(1.3rem + 40px);
+  }
+  .q-card.open .q-answer { display: block; }
+
+  .ans-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--green); margin-bottom: 0.7rem;
+  }
+  .ans-body { color: #2a2a28; font-size: 14px; line-height: 1.75; }
+  .ans-body p { margin-bottom: 0.7rem; }
+  .ans-body p:last-child { margin-bottom: 0; }
+  .ans-body strong { color: var(--text); font-weight: 600; }
+
+  /* color variants */
+  .q1 .q-num { background: var(--blue-light); color: var(--blue-dark); }
+  .q2 .q-num { background: var(--amber-light); color: var(--amber-dark); }
+  .q3 .q-num { background: var(--coral-light); color: var(--coral-dark); }
+  .q4 .q-num { background: var(--purple-light); color: var(--purple-dark); }
+
+  /* DIFF TABLE */
+  .diff-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 0.8rem; }
+  .diff-table th {
+    background: var(--green-light); color: var(--green-dark);
+    padding: 8px 12px; text-align: left; font-weight: 600; font-size: 12px;
+    border-bottom: 2px solid var(--green);
+  }
+  .diff-table td { padding: 8px 12px; border-bottom: 1px solid var(--gray-border); vertical-align: top; }
+  .diff-table tr:last-child td { border-bottom: none; }
+  .diff-table tr:nth-child(even) td { background: var(--gray-bg); }
+
+  /* KEY CONCEPTS BOX */
+  .key-box {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.7rem 0;
+    font-size: 13.5px;
+  }
+  .key-box strong { color: var(--green-dark); }
+
+  .tip-box {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.7rem 0;
+    font-size: 13.5px;
+  }
+
+  /* HIERARCHY */
+  .hierarchy {
+    display: flex; flex-direction: column; gap: 6px; margin: 0.8rem 0;
+  }
+  .h-step {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500;
+  }
+  .h-step .h-rank {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .ov-card {
+    background: white; border: 1px solid var(--gray-border);
+    border-radius: 12px; padding: 1.1rem;
+  }
+  .ov-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .ov-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.3rem; }
+  .ov-card p { font-size: 13px; color: var(--muted); }
+  .ov-card .ov-marks {
+    display: inline-block; margin-top: 0.5rem;
+    background: var(--green-light); color: var(--green-dark);
+    font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px;
+  }
+
+  /* FLASHCARD */
+  .flash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .flash-card {
+    background: white; border: 1px solid var(--gray-border);
+    border-radius: 12px; padding: 1rem 1.1rem; cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .flash-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .flash-front { font-weight: 600; font-size: 14px; color: var(--text); }
+  .flash-back {
+    display: none; margin-top: 0.8rem; padding-top: 0.8rem;
+    border-top: 1px solid var(--gray-border);
+    font-size: 13.5px; color: #2a2a28; line-height: 1.65;
+  }
+  .flash-card.flipped .flash-back { display: block; }
+  .flash-hint { font-size: 11px; color: var(--muted); margin-top: 0.3rem; }
+
+  ul.ans-list { padding-left: 1.2rem; }
+  ul.ans-list li { margin-bottom: 4px; font-size: 14px; }
+  ol.ans-list { padding-left: 1.3rem; }
+  ol.ans-list li { margin-bottom: 4px; font-size: 14px; }
+
+  @media(max-width:600px) {
+    .exam-info { gap: 0.7rem; }
+    .nav-btn { padding: 0.8rem 0.7rem; font-size: 12px; }
+    .section { padding: 1.5rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">MG2011 · Final Exam</div>
+  <h1>Ultimate Study Guide</h1>
+  <p>Environmental Science and Sustainability for Business</p>
+  <div class="exam-info">
+    <span class="exam-pill">📅 May 23, 2026</span>
+    <span class="exam-pill">⏱ 3 Hours</span>
+    <span class="exam-pill">📝 80 Marks</span>
+    <span class="exam-pill">4 Questions (All Compulsory)</span>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-btn" onclick="showSection('q1')">Q1 · Differentiation</button>
+  <button class="nav-btn" onclick="showSection('q2')">Q2 · CSR/Green HRM</button>
+  <button class="nav-btn" onclick="showSection('q3')">Q3 · Case Study</button>
+  <button class="nav-btn" onclick="showSection('q4')">Q4 · Case Study</button>
+  <button class="nav-btn" onclick="showSection('flash')">🔑 Key Terms</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+  <h2 class="q-section-title">Exam at a Glance</h2>
+  <p class="q-section-subtitle">Know what to expect before you start revising.</p>
+
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-icon">🔡</div>
+      <h3>Q1 — Short Conceptual Differentiation</h3>
+      <p>4 pairs of related terms with real-world examples. Each pair = 6 marks.</p>
+      <span class="ov-marks">24 marks</span>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">🏢</div>
+      <h3>Q2 — Applied Sustainability Concepts</h3>
+      <p>Evaluate how CSR, Green HRM & Sustainable Marketing contribute to business sustainability.</p>
+      <span class="ov-marks">15 marks</span>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">📊</div>
+      <h3>Q3 — Case Study</h3>
+      <p>Systems, processes, comparative analysis & hierarchy process flows.</p>
+      <span class="ov-marks">~20–21 marks</span>
+    </div>
+    <div class="ov-card">
+      <div class="ov-icon">🌍</div>
+      <h3>Q4 — Case Study</h3>
+      <p>Application of sustainability frameworks, SDGs, and real-world scenarios.</p>
+      <span class="ov-marks">~20–21 marks</span>
+    </div>
+  </div>
+
+  <div style="background:white;border:1px solid var(--gray-border);border-radius:14px;padding:1.4rem 1.6rem;margin-bottom:1.5rem;">
+    <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:1rem;">Core Topics to Master</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+      <div style="background:var(--green-light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--green-dark);font-weight:500;">🌱 Sustainable Infrastructure (SDG 11)</div>
+      <div style="background:var(--blue-light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--blue-dark);font-weight:500;">⚡ Sustainable Energy (SDG 7)</div>
+      <div style="background:var(--amber-light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--amber-dark);font-weight:500;">♻️ Integrated Waste Management</div>
+      <div style="background:var(--coral-light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--coral-dark);font-weight:500;">🏛 Environmental Ethics & CSR</div>
+      <div style="background:var(--purple-light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--purple-dark);font-weight:500;">📈 Carbon Scopes & GHG Accounting</div>
+      <div style="background:var(--green-light);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--green-dark);font-weight:500;">🔄 Circular Economy & SDG 12</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Exam tip:</strong> Always support your answers with a real-world example (Volkswagen, Engro, Nestlé Pakistan, Tesla, IKEA etc.) — the rubric rewards application over pure theory.</div>
+</div>
+
+<!-- Q1: DIFFERENTIATION -->
+<div id="q1" class="section">
+  <h2 class="q-section-title">Q1 — Short Conceptual Differentiation</h2>
+  <p class="q-section-subtitle">24 marks · 4 pairs · ~6 marks each · Always include a real-world example. Click each card to reveal the model answer.</p>
+
+  <!-- PAIR 1 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1a</div>
+      <div class="q-text">Differentiate between <strong>Mitigation</strong> and <strong>Adaptation</strong> in the context of climate change. Give one energy-sector example for each.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Basis</th><th>Mitigation</th><th>Adaptation</th></tr>
+          <tr><td><strong>Definition</strong></td><td>Actions taken to reduce or prevent GHG emissions to slow climate change.</td><td>Adjustments made to reduce vulnerability to existing or expected climate impacts.</td></tr>
+          <tr><td><strong>Focus</strong></td><td>Addresses the cause of climate change.</td><td>Addresses the consequences of climate change.</td></tr>
+          <tr><td><strong>Energy Example</strong></td><td>Installing solar panels to replace coal-fired power generation reduces CO₂ emissions.</td><td>Building flood-resistant infrastructure around coastal power plants threatened by sea-level rise.</td></tr>
+          <tr><td><strong>SDG Link</strong></td><td>SDG 7 (Clean Energy), SDG 13 (Climate Action)</td><td>SDG 11 (Resilient Cities), SDG 13</td></tr>
+        </table>
+        <div class="key-box"><strong>Key point:</strong> Energy systems must do both — they are a major mitigation lever (by switching to renewables) AND must adapt to climate stress (e.g., hydropower output declining during droughts).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 2 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1b</div>
+      <div class="q-text">Differentiate between <strong>Scope 1, Scope 2, and Scope 3</strong> emissions. Give a business example for each.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Scope</th><th>Definition</th><th>Business Example</th></tr>
+          <tr><td><strong>Scope 1 (Direct)</strong></td><td>Emissions from sources owned or directly controlled by the organization.</td><td>A cement factory burning natural gas in its own kilns; company-owned delivery trucks.</td></tr>
+          <tr><td><strong>Scope 2 (Indirect Energy)</strong></td><td>Emissions from purchased electricity, steam, heating, or cooling consumed by the organization.</td><td>Electricity bought from the grid to run a factory or office building.</td></tr>
+          <tr><td><strong>Scope 3 (Value Chain)</strong></td><td>All other indirect emissions across the upstream and downstream value chain — often the largest category.</td><td>A clothing brand's emissions from cotton farming (upstream) and consumer washing/disposal of garments (downstream).</td></tr>
+        </table>
+        <div class="key-box"><strong>Key point:</strong> Scope 3 is usually the largest portion of a company's footprint and requires engaging suppliers and customers — this links directly to the circular economy and SDG 12.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 3 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1c</div>
+      <div class="q-text">Differentiate between <strong>Sanitary Landfill</strong> and <strong>Open Dump</strong>. Why does IWM prefer the former?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Basis</th><th>Sanitary Landfill</th><th>Open Dump</th></tr>
+          <tr><td><strong>Design</strong></td><td>Engineered with liner system (clay/geomembrane), leachate collection, gas wells, and daily cover.</td><td>Uncontrolled disposal on open land with no engineering controls.</td></tr>
+          <tr><td><strong>Environmental Risk</strong></td><td>Significantly lower — leachate and methane are managed.</td><td>Very high — groundwater contamination, methane release, disease vectors.</td></tr>
+          <tr><td><strong>Public Health</strong></td><td>Reduces exposure to toxic substances and disease-carrying pests.</td><td>High risk to nearby communities — odors, vermin, toxic leachate.</td></tr>
+          <tr><td><strong>IWM Position</strong></td><td>Acceptable as a final disposal option for residuals only.</td><td>To be phased out; not acceptable in modern IWM.</td></tr>
+        </table>
+        <div class="key-box"><strong>Pakistan example:</strong> Islamabad's landfill faces rapid filling and community concern — illustrating why upstream recovery (composting, recycling) must reduce landfill dependency.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 4 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1d</div>
+      <div class="q-text">Differentiate between <strong>Composting (Aerobic)</strong> and <strong>Anaerobic Digestion (AD)</strong> as waste treatment options.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Basis</th><th>Composting (Aerobic)</th><th>Anaerobic Digestion (AD)</th></tr>
+          <tr><td><strong>Process</strong></td><td>Breakdown of organic matter in the presence of oxygen by microorganisms.</td><td>Breakdown of organic matter in the absence of oxygen by microorganisms.</td></tr>
+          <tr><td><strong>Output</strong></td><td>Compost — nutrient-rich soil conditioner.</td><td>Biogas (methane for energy) + digestate (fertilizer).</td></tr>
+          <tr><td><strong>Energy Recovery</strong></td><td>None — energy is released as heat.</td><td>Yes — biogas can generate electricity or heat.</td></tr>
+          <tr><td><strong>Best For</strong></td><td>High-volume organic waste (food, garden waste) in cities.</td><td>Wet organic waste where energy recovery is a priority.</td></tr>
+          <tr><td><strong>Pakistan Context</strong></td><td>High organic fraction in Lahore/Islamabad MSW makes composting highly relevant.</td><td>Slaughterhouse/agricultural waste suitable for AD-based biogas.</td></tr>
+        </table>
+        <div class="key-box"><strong>IWM link:</strong> Both are biological treatment options — they reduce landfill volume, lower methane emissions, and support SDG 11 and SDG 12.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 5 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1e</div>
+      <div class="q-text">Differentiate between <strong>Renewable Energy</strong> and <strong>Non-Renewable Energy</strong> using sustainability criteria.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Criteria</th><th>Renewable Energy</th><th>Non-Renewable Energy</th></tr>
+          <tr><td><strong>Resource Base</strong></td><td>Naturally replenished (sun, wind, water, biomass, geothermal).</td><td>Finite; formed over geological time (coal, oil, gas).</td></tr>
+          <tr><td><strong>GHG Emissions</strong></td><td>Low to near-zero operational emissions.</td><td>High CO₂, CH₄, N₂O emissions during combustion.</td></tr>
+          <tr><td><strong>Energy Security</strong></td><td>Domestically available, reduces import dependence.</td><td>Import-dependent countries face price shocks and geopolitical risk.</td></tr>
+          <tr><td><strong>Environmental Impact</strong></td><td>Lower pollution; land/habitat concerns for large-scale projects.</td><td>Air/water/land pollution; habitat destruction from mining/extraction.</td></tr>
+          <tr><td><strong>Pakistan Example</strong></td><td>Pakistan's net-metering solar capacity reached ~4.9 GW by 2025.</td><td>Pakistan historically relied on furnace oil and gas for power — a source of circular debt.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 6 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1f</div>
+      <div class="q-text">Differentiate between <strong>Environmental Ethics</strong> and <strong>Corporate Social Responsibility (CSR)</strong>.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Basis</th><th>Environmental Ethics</th><th>CSR</th></tr>
+          <tr><td><strong>Nature</strong></td><td>A philosophical framework — the moral principles governing human interaction with nature.</td><td>A set of voluntary corporate actions to manage economic, social, and environmental impacts.</td></tr>
+          <tr><td><strong>Focus</strong></td><td>Why we ought to protect the environment — intrinsic value, intergenerational equity.</td><td>What organizations do in practice — programs, reporting, community investment.</td></tr>
+          <tr><td><strong>Risk</strong></td><td>Anthropocentrism can lead to exploitation; ecocentrism advocates for ecosystem rights.</td><td>Greenwashing — claiming CSR credentials without genuine ethical commitment.</td></tr>
+          <tr><td><strong>Relationship</strong></td><td>Ethics is the foundation; it shapes the intent behind CSR actions.</td><td>CSR is the practice; it reflects (or should reflect) ethical values in action.</td></tr>
+        </table>
+        <div class="key-box"><strong>Volkswagen example:</strong> VW had CSR programs but violated environmental ethics through deliberate deception (Dieselgate) — showing ethics and CSR are not the same thing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 7 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1g</div>
+      <div class="q-text">Differentiate between <strong>Traditional Business Model</strong> and <strong>Sustainable Business Model</strong>.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Dimension</th><th>Traditional Business Model</th><th>Sustainable Business Model</th></tr>
+          <tr><td><strong>Value Goal</strong></td><td>Economic profit maximization for shareholders.</td><td>Triple Bottom Line — People, Planet, Profit (economic + social + environmental value).</td></tr>
+          <tr><td><strong>Resource Use</strong></td><td>Linear: take–make–dispose.</td><td>Circular: reduce, reuse, recycle, regenerate.</td></tr>
+          <tr><td><strong>Canvas</strong></td><td>9-block Osterwalder canvas (standard value proposition, channels, revenues etc.).</td><td>11-block canvas adding Eco-Social Costs and Eco-Social Benefits blocks.</td></tr>
+          <tr><td><strong>Stakeholders</strong></td><td>Primarily shareholders and customers.</td><td>Broad — includes community, government, NGOs, environment, and future generations.</td></tr>
+          <tr><td><strong>Example</strong></td><td>A fast fashion brand with a linear supply chain.</td><td>IKEA with its circular design principles, renewable energy use, and sustainability reporting.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIR 8 -->
+  <div class="q-card q1" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">1h</div>
+      <div class="q-text">Differentiate between <strong>Dispatchable</strong> and <strong>Variable (Intermittent)</strong> energy sources. Why does this distinction matter for grid planning?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Basis</th><th>Dispatchable</th><th>Variable (Intermittent)</th></tr>
+          <tr><td><strong>Definition</strong></td><td>Can be turned on/off on demand to match electricity demand.</td><td>Output depends on weather/time of day — cannot be controlled directly.</td></tr>
+          <tr><td><strong>Examples</strong></td><td>Natural gas peakers, nuclear, geothermal, hydro (reservoir).</td><td>Solar PV (sun-dependent), wind turbines (wind-dependent).</td></tr>
+          <tr><td><strong>Grid Role</strong></td><td>Provides reliability and baseload.</td><td>Provides low-cost, low-carbon energy — but requires flexibility management.</td></tr>
+          <tr><td><strong>Management</strong></td><td>N/A</td><td>Batteries, demand response, smart grids, pumped hydro.</td></tr>
+        </table>
+        <div class="key-box"><strong>Key point:</strong> Variable ≠ Unreliable. With the right portfolio of storage, flexible generation, and grid interconnections, high shares of solar and wind are manageable — as SDG 7 targets require.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q2: CSR/GREEN HRM -->
+<div id="q2" class="section">
+  <h2 class="q-section-title">Q2 — Applied Sustainability Concepts</h2>
+  <p class="q-section-subtitle">15 marks · Evaluate how CSR, Green HRM, and Sustainable Marketing contribute to business sustainability. Click each for a model answer.</p>
+
+  <div class="tip-box" style="margin-bottom:1.5rem;"><strong>Exam tip:</strong> This question rewards critical thinking. Don't just define — evaluate (strengths, limitations, connections to Triple Bottom Line, SDGs, and real examples). Aim for ~5 marks per concept.</div>
+
+  <div class="q-card q2" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">A</div>
+      <div class="q-text">How does <strong>Corporate Social Responsibility (CSR)</strong> contribute to business sustainability? Critically evaluate with examples from Pakistan.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>Definition:</strong> CSR involves voluntary actions by companies to responsibly manage their economic, social, and environmental impacts beyond legal compliance.</p>
+        <p><strong>Contribution to Sustainability:</strong></p>
+        <ul class="ans-list">
+          <li><strong>Environmental stewardship:</strong> Reduces resource consumption, waste, and emissions — aligns with SDG 12 (Responsible Consumption).</li>
+          <li><strong>Social value:</strong> Supports community development, health, education, and labour standards — addresses social pillar of Triple Bottom Line.</li>
+          <li><strong>Reputational capital:</strong> Builds consumer trust and investor confidence, improving long-term financial resilience.</li>
+          <li><strong>Risk management:</strong> Proactive CSR reduces regulatory, operational, and reputational risks.</li>
+        </ul>
+        <p><strong>Pakistan Examples:</strong></p>
+        <ul class="ans-list">
+          <li><strong>Engro Corporation:</strong> Improves fertilizer efficiency, reduces waste, and supports farmer education — contributing to sustainable agriculture and SDG 2.</li>
+          <li><strong>Nestlé Pakistan:</strong> Water stewardship programs to reduce water intensity, protecting a scarce resource critical to production.</li>
+        </ul>
+        <div class="key-box"><strong>Critical note:</strong> CSR without genuine ethical commitment risks becoming greenwashing — publishing sustainability reports while behaving unethically in practice. Ethics is the foundation; CSR is the practice. (VW is the counterexample.)</div>
+        <p><strong>Link to SDG 12:</strong> Genuine CSR requires cleaner production, sustainable supply chains, and transparent communication — all core to SDG 12.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q2" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">B</div>
+      <div class="q-text">How does <strong>Green Human Resource Management (Green HRM)</strong> contribute to business sustainability? Give practical examples.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>Definition:</strong> Green HRM integrates environmental objectives into all HR functions — recruitment, training, performance evaluation, and employee engagement — to create a sustainable organizational culture.</p>
+        <p><strong>Contributions:</strong></p>
+        <ul class="ans-list">
+          <li><strong>Hiring for sustainability:</strong> Recruiting employees with environmental competencies ensures sustainability values are embedded from the start.</li>
+          <li><strong>Training on energy efficiency:</strong> Employees trained to reduce energy, water, and material use lower Scope 1 and 2 emissions in daily operations.</li>
+          <li><strong>Green performance metrics:</strong> Rewarding pro-environmental behavior embeds sustainability into organizational culture.</li>
+          <li><strong>Employee engagement:</strong> Workers become ethical agents — key to avoiding the ethical failures seen in VW's fear-based corporate culture.</li>
+        </ul>
+        <p><strong>Why it matters:</strong> Organizational ethics depend on how people are incentivized and empowered. A culture of fear and performance-at-any-cost (as in VW's case) normalizes unethical behavior. Green HRM creates the opposite — accountability and environmental integrity.</p>
+        <div class="key-box"><strong>Practical example:</strong> A manufacturing company reducing its carbon footprint introduces an "energy saver of the month" incentive — a Green HRM tool that ties sustainability to performance management.</div>
+        <p><strong>Connection to Climate Finance:</strong> Green HR also relates to climate finance by building internal capacity to manage green bonds, ESG reporting, and carbon market participation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q2" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">C</div>
+      <div class="q-text">How does <strong>Sustainable Marketing</strong> contribute to business sustainability? What is the risk of greenwashing?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>Definition:</strong> Sustainable marketing promotes products and services based on their real environmental and social performance — not exaggerated or misleading claims.</p>
+        <p><strong>Contributions:</strong></p>
+        <ul class="ans-list">
+          <li><strong>Responsible consumption:</strong> Informs consumers about genuine sustainability attributes, enabling them to make responsible choices — supporting SDG 12.</li>
+          <li><strong>Life-cycle thinking:</strong> Communicates environmental impacts across the full product lifecycle, not just at point of sale.</li>
+          <li><strong>Consumer trust:</strong> Honest eco-labels and transparent claims build long-term brand loyalty.</li>
+          <li><strong>Competitive advantage:</strong> Businesses with credible sustainability credentials attract environmentally-conscious consumers and ESG investors.</li>
+        </ul>
+        <p><strong>Greenwashing Risk:</strong> When companies make misleading environmental claims (e.g., "eco-friendly" labels without evidence), they undermine consumer trust, invite regulatory action, and damage the broader sustainability agenda. This is an ethical failure — CSR in appearance only.</p>
+        <div class="key-box"><strong>Key example:</strong> Volkswagen marketed its diesel cars as "clean" — while secretly using defeat devices to cheat emissions tests. This is the ultimate greenwashing case: sustainable marketing without ethical foundation destroys reputation and invites massive legal consequences.</div>
+        <p><strong>Best practice:</strong> Sustainable marketing must be backed by verified data (ESG reports, life-cycle assessments, third-party certifications) — linking to the GHG accounting principles of completeness, accuracy, and transparency.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q2" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">D</div>
+      <div class="q-text">How do CSR, Green HRM, and Sustainable Marketing together form an integrated approach to business sustainability? (Synthesis question)</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer — Synthesis</div>
+      <div class="ans-body">
+        <p>These three tools operate across different but complementary domains:</p>
+        <ul class="ans-list">
+          <li><strong>CSR</strong> sets the strategic direction — what the company commits to doing for society and the environment.</li>
+          <li><strong>Green HRM</strong> ensures internal alignment — building the human capacity and cultural norms to deliver on those commitments.</li>
+          <li><strong>Sustainable Marketing</strong> ensures external communication — honestly conveying those commitments to markets, consumers, and investors.</li>
+        </ul>
+        <p>Together, they operationalize the <strong>Triple Bottom Line</strong> (People–Planet–Profit): CSR addresses the planet pillar; Green HRM the people pillar (workers and community); Sustainable Marketing bridges all three by conveying value creation to the market.</p>
+        <p>They also collectively support <strong>SDG 12</strong> (Responsible Consumption and Production) by encouraging cleaner production (CSR), building internal green capabilities (Green HRM), and shaping responsible consumer behaviour (Sustainable Marketing).</p>
+        <div class="key-box"><strong>Without ethics as the foundation</strong>, all three can become box-ticking exercises. The VW scandal shows how a company can appear to fulfil all three while fundamentally violating them.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q3: CASE STUDY -->
+<div id="q3" class="section">
+  <h2 class="q-section-title">Q3 — Case Study (Systems & Process Focus)</h2>
+  <p class="q-section-subtitle">Focus on comparative analysis, hierarchy flows, and systems thinking. Practice applying frameworks to scenarios.</p>
+
+  <div class="q-card q3" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">3a</div>
+      <div class="q-text">Explain the <strong>Waste Management Hierarchy</strong> and apply it to a Pakistani city facing solid waste challenges. Which level should be prioritized and why?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>The Waste Management Hierarchy</strong> ranks waste management options from most to least preferred based on environmental impact:</p>
+        <div class="hierarchy">
+          <div class="h-step" style="background:#E1F5EE;"><div class="h-rank" style="background:#1D9E75;color:white;">1</div><strong>Prevention / Reduction</strong> — Reduce waste generation at source</div>
+          <div class="h-step" style="background:#EAF3DE;"><div class="h-rank" style="background:#3B6D11;color:white;">2</div><strong>Reuse</strong> — Use items again without reprocessing</div>
+          <div class="h-step" style="background:#E6F1FB;"><div class="h-rank" style="background:#185FA5;color:white;">3</div><strong>Recycling</strong> — Reprocess materials into new products</div>
+          <div class="h-step" style="background:#FAEEDA;"><div class="h-rank" style="background:#BA7517;color:white;">4</div><strong>Recovery</strong> — Extract energy (composting, biogas, Waste-to-Energy)</div>
+          <div class="h-step" style="background:#FAECE7;"><div class="h-rank" style="background:#D85A30;color:white;">5</div><strong>Treatment</strong> — Reduce toxicity/volume before disposal</div>
+          <div class="h-step" style="background:#EEEDFE;"><div class="h-rank" style="background:#534AB7;color:white;">6</div><strong>Disposal (Landfill)</strong> — Last resort only for residuals</div>
+        </div>
+        <p><strong>Application to Lahore:</strong> Lahore's waste is characterised by a high organic fraction (food waste), low segregation rates, and significant informal recycling. In this context:</p>
+        <ul class="ans-list">
+          <li><strong>Priority 1 — Prevention:</strong> Reducing food waste at household level cuts waste at source.</li>
+          <li><strong>Priority 2 — Composting/AD (Recovery):</strong> Given the high organic fraction, biological treatment (composting or biogas) is highly suitable and reduces landfill volume.</li>
+          <li><strong>Informal sector integration:</strong> Waste pickers already perform reuse/recycling — formalizing them improves efficiency without displacement.</li>
+          <li><strong>Landfill as last resort:</strong> Islamabad's rapidly filling landfill illustrates why upstream recovery must be scaled to reduce landfill dependency.</li>
+        </ul>
+        <div class="key-box"><strong>IWM principle:</strong> Landfill should only receive residual waste after all recovery options have been exhausted. Segregation at source is the foundation — without it, no treatment option works effectively.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q3" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">3b</div>
+      <div class="q-text">Compare <strong>Biological Treatment (Composting/AD)</strong>, <strong>Material Recovery (MRF/Recycling)</strong>, and <strong>Waste-to-Energy (WtE)</strong> as IWM options. When is each most appropriate?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Criteria</th><th>Biological (Composting/AD)</th><th>Material Recovery (MRF)</th><th>Waste-to-Energy (WtE)</th></tr>
+          <tr><td><strong>Waste Input</strong></td><td>Organic/food waste</td><td>Dry recyclables (paper, plastic, glass, metal)</td><td>Residual mixed waste with calorific value</td></tr>
+          <tr><td><strong>Output</strong></td><td>Compost / Biogas + digestate</td><td>Recovered materials for reuse/sale</td><td>Electricity/heat + ash residue</td></tr>
+          <tr><td><strong>Key Requirement</strong></td><td>Source segregation of organics</td><td>Sorted, clean dry materials</td><td>Low moisture + good segregation; emission controls</td></tr>
+          <tr><td><strong>Pakistan Fit</strong></td><td>High — Pakistan cities have 50–60% organic fraction</td><td>High — informal sector already recovers metals/paper</td><td>Low currently — high moisture content reduces efficiency</td></tr>
+          <tr><td><strong>SDG Link</strong></td><td>SDG 11, 13 (methane reduction)</td><td>SDG 12 (responsible consumption)</td><td>SDG 7 (energy recovery) — if conditions are met</td></tr>
+        </table>
+        <div class="tip-box"><strong>Pakistan lesson:</strong> WtE failures in Pakistan result from technology–waste mismatch: high moisture and poor segregation reduce combustion efficiency. Segregation must come first before WtE is viable.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q3" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">3c</div>
+      <div class="q-text">Describe the <strong>IWM system flow</strong> from generation to disposal. Identify where the system fails most in Pakistan and what interventions are needed.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>IWM System Flow:</strong></p>
+        <div class="hierarchy">
+          <div class="h-step" style="background:#E1F5EE;"><div class="h-rank" style="background:#1D9E75;color:white;">1</div>Generation (households, industry, hospitals)</div>
+          <div class="h-step" style="background:#EAF3DE;"><div class="h-rank" style="background:#3B6D11;color:white;">2</div>Segregation at source (organic / recyclable / hazardous / residual)</div>
+          <div class="h-step" style="background:#E6F1FB;"><div class="h-rank" style="background:#185FA5;color:white;">3</div>Primary collection (door-to-door, community bins)</div>
+          <div class="h-step" style="background:#FAEEDA;"><div class="h-rank" style="background:#BA7517;color:white;">4</div>Transfer (consolidation at transfer stations)</div>
+          <div class="h-step" style="background:#FAECE7;"><div class="h-rank" style="background:#D85A30;color:white;">5</div>Treatment & Recovery (MRF, composting, WtE)</div>
+          <div class="h-step" style="background:#EEEDFE;"><div class="h-rank" style="background:#534AB7;color:white;">6</div>Sanitary Landfill (residuals only)</div>
+        </div>
+        <p><strong>Where the system fails in Pakistan:</strong></p>
+        <ul class="ans-list">
+          <li><strong>Segregation (Step 2):</strong> Most critical failure — mixed waste reaches collection without segregation, making recovery impossible downstream.</li>
+          <li><strong>Collection coverage:</strong> Informal settlements often lack formal collection, leading to open dumping.</li>
+          <li><strong>Transport:</strong> Open trucks cause spillage and odors; long haul distances to disposal without transfer stations increase costs.</li>
+          <li><strong>Governance:</strong> Fragmented responsibilities between municipal bodies, provinces, and federal agencies weaken enforcement.</li>
+        </ul>
+        <p><strong>Key interventions:</strong> Community awareness campaigns for segregation, formalizing the informal recycling sector, building transfer stations to improve logistics, and establishing sanitary landfills with leachate and gas management.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q3" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">3d</div>
+      <div class="q-text">Using the <strong>Energy Trilemma</strong>, evaluate Pakistan's energy mix and the trade-offs involved in transitioning toward SDG 7.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>The Energy Trilemma</strong> requires policy to optimize three competing dimensions simultaneously:</p>
+        <div class="hierarchy">
+          <div class="h-step" style="background:#E6F1FB;"><div class="h-rank" style="background:#185FA5;color:white;">1</div><strong>Energy Security</strong> — Reliable supply, reduced import dependence</div>
+          <div class="h-step" style="background:#FAEEDA;"><div class="h-rank" style="background:#BA7517;color:white;">2</div><strong>Energy Equity</strong> — Affordable access for all, including rural areas</div>
+          <div class="h-step" style="background:#E1F5EE;"><div class="h-rank" style="background:#1D9E75;color:white;">3</div><strong>Environmental Sustainability</strong> — Low emissions, low ecological impact</div>
+        </div>
+        <p><strong>Pakistan's current situation:</strong></p>
+        <ul class="ans-list">
+          <li>Total installed capacity: 46,605 MW (FY2025); clean energy share: ~41% (NDC stocktake).</li>
+          <li>Net-metering solar: ~4.9 GW — distributed solar is rapidly growing and changing utility revenue models.</li>
+          <li>Hydro contributes flexible, low-carbon generation but faces climate risk (glacier melt, drought variability).</li>
+          <li><strong>Affordability tension:</strong> Circular debt in the power sector reflects a fundamental conflict between cost recovery and affordable tariffs — the equity dimension of the trilemma.</li>
+        </ul>
+        <p><strong>Trade-offs:</strong> Expanding renewables improves environmental sustainability and security but requires grid investment that may increase tariffs (equity challenge). Fossil fuels offer dispatchability but create carbon lock-in, violating environmental sustainability. Nuclear provides baseload clean power but requires high capital and strong institutions.</p>
+        <div class="key-box"><strong>SDG 7 goal:</strong> Ensure affordable, reliable, sustainable, modern energy for all. Pakistan's transition must balance all three trilemma dimensions — not sacrifice one for another.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q4: CASE STUDY -->
+<div id="q4" class="section">
+  <h2 class="q-section-title">Q4 — Case Study (Ethics, SDGs & Sustainability Frameworks)</h2>
+  <p class="q-section-subtitle">Application of sustainability frameworks, ethics, and SDGs to real-world scenarios.</p>
+
+  <div class="q-card q4" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">4a</div>
+      <div class="q-text">Analyse the <strong>Volkswagen Emissions Scandal (Dieselgate)</strong> using Kantian and Utilitarian ethical frameworks. What lessons does it hold for sustainable business?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>Background:</strong> In 2015, VW was found to have installed "defeat device" software in diesel cars that activated full emissions controls only during regulatory tests. During normal driving, NOx emissions were far above legal limits — affecting air quality and public health.</p>
+        <p><strong>Kantian Ethics Analysis:</strong></p>
+        <ul class="ans-list">
+          <li>Kant's Categorical Imperative: Act only according to principles you could universalize. VW's deception cannot be universalized — if all firms cheated tests, regulation would become meaningless.</li>
+          <li>Treating people as ends, not means: VW treated consumers, regulators, and communities as instruments of profit — violating their right to honest information and clean air.</li>
+          <li><strong>Conclusion:</strong> The deception is inherently wrong, regardless of consequences.</li>
+        </ul>
+        <p><strong>Utilitarian Ethics Analysis:</strong></p>
+        <ul class="ans-list">
+          <li>Utilitarianism judges actions by outcomes for the greatest number. VW's emissions harmed millions of people through air pollution and undermined trust in the auto industry globally.</li>
+          <li>Short-term profit for shareholders vs. long-term harm to public health, regulatory systems, and environmental progress.</li>
+          <li><strong>Conclusion:</strong> The harm to society far outweighs the corporate gain.</li>
+        </ul>
+        <p><strong>Root Causes:</strong> Autocratic leadership, fear-based management, and intense performance pressure normalized the unethical culture. No whistleblower protection; employees felt unable to challenge decisions.</p>
+        <div class="key-box"><strong>Business Lessons:</strong> (1) Ethical leadership and transparency are non-negotiable. (2) Whistleblower protection must be in place. (3) CSR without ethics is greenwashing — it collapses under scrutiny. (4) Short-term gains through deception destroy long-term value: VW paid billions in fines and suffered massive reputational damage.</div>
+        <p><strong>SDG 12 Link:</strong> VW violated SDG 12 by deceiving consumers about environmental performance — the opposite of responsible production and consumption.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q4" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">4b</div>
+      <div class="q-text">Explain <strong>SDG 11 (Sustainable Cities and Communities)</strong> and how sustainable infrastructure contributes to its achievement. Use Theis & Tomkin's framework.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>SDG 11</strong> aims to make cities and human settlements inclusive, safe, resilient, and sustainable. Cities concentrate population, economic activity, and environmental impacts — making them central to global sustainability.</p>
+        <p><strong>Key SDG 11 Targets:</strong></p>
+        <ul class="ans-list">
+          <li>Affordable and safe housing</li>
+          <li>Sustainable transport systems</li>
+          <li>Disaster risk reduction and resilience</li>
+          <li>Reduced environmental impact of cities</li>
+          <li>Access to green and public spaces</li>
+        </ul>
+        <p><strong>Theis & Tomkin's Sustainable Infrastructure Framework:</strong></p>
+        <p>Traditional infrastructure is resource-intensive, centralized, and environmentally damaging over its lifecycle. Sustainable infrastructure integrates city systems with ecological processes:</p>
+        <ul class="ans-list">
+          <li><strong>Energy-efficient and green buildings</strong> — reduce Scope 1 and 2 emissions</li>
+          <li><strong>Renewable and decentralized energy systems</strong> — improve resilience and reduce carbon lock-in</li>
+          <li><strong>Public and low-carbon transportation</strong> — reduce emissions and improve access</li>
+          <li><strong>Sustainable stormwater and waste management</strong> — protect ecosystems and public health</li>
+          <li><strong>Flexibility, resilience, and systems thinking</strong> — adapt to climate change</li>
+        </ul>
+        <p><strong>Business Opportunities:</strong> Transition to sustainable infrastructure opens roles for green construction, smart city technologies, public-private partnerships (PPPs), and green finance/climate investment.</p>
+        <div class="key-box"><strong>Link to IWM:</strong> Integrated Waste Management directly supports SDG 11 by reducing urban pollution, managing landfills responsibly, and cutting methane emissions that contribute to urban heat and air quality problems.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q4" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">4c</div>
+      <div class="q-text">Discuss <strong>SDG 12 (Responsible Consumption and Production)</strong> and the role of the <strong>Circular Economy</strong> in achieving it. How can Pakistani businesses contribute?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <p><strong>SDG 12</strong> promotes decoupling economic growth from environmental degradation. It calls for:</p>
+        <ul class="ans-list">
+          <li>Cleaner production and efficient resource use</li>
+          <li>Sustainable supply chains</li>
+          <li>Informed consumer choices</li>
+          <li>Waste reduction across the value chain</li>
+        </ul>
+        <p><strong>Circular Economy:</strong> An economic system based on the reuse and regeneration of materials — shifting from a linear (take–make–dispose) model to a circular (reduce–reuse–recycle–regenerate) model.</p>
+        <p><strong>Circular Economy contributes to SDG 12 by:</strong></p>
+        <ul class="ans-list">
+          <li>Reducing raw material extraction and resource depletion</li>
+          <li>Minimizing waste sent to landfill</li>
+          <li>Creating new business models (product-as-service, leasing, refurbishment)</li>
+          <li>Reducing Scope 3 emissions across value chains</li>
+        </ul>
+        <p><strong>Pakistani Business Contributions:</strong></p>
+        <ul class="ans-list">
+          <li><strong>Engro Corporation:</strong> Efficiency improvements in fertilizer production reduce material waste and emissions.</li>
+          <li><strong>Informal recycling sector:</strong> Pakistan's waste pickers perform a vital circular economy function — recovering metals, paper, and plastic. Formalizing this sector improves efficiency, worker safety, and recovery rates.</li>
+          <li><strong>Shan Foods/Nestlé:</strong> Sustainable packaging and supply chain sourcing practices link directly to SDG 12.</li>
+        </ul>
+        <div class="key-box"><strong>Key insight:</strong> Businesses are central to SDG 12 — through their design decisions, sourcing, marketing, and waste management practices. Achieving SDG 12 requires shared responsibility among governments, businesses, and consumers.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q4" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">4d</div>
+      <div class="q-text">Compare the <strong>5 Principles of GHG Accounting</strong> with the <strong>5 Practices of Decarbonization</strong>. How do they together support a credible net-zero pathway?</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>GHG Accounting Principles (Credibility)</th><th>Decarbonization Practices (Action)</th></tr>
+          <tr><td><strong>Relevance</strong> — Boundary reflects actual emissions decisions</td><td><strong>Energy Efficiency (First Fuel)</strong> — Reduce demand via LEDs, HVAC, insulation</td></tr>
+          <tr><td><strong>Completeness</strong> — All sources reported; exclusions justified</td><td><strong>Electrification</strong> — Replace gas boilers/ICE fleets with electric alternatives</td></tr>
+          <tr><td><strong>Consistency</strong> — Same methodology for time-series comparison</td><td><strong>Renewable Energy Adoption</strong> — Solar, wind, PPAs, RECs</td></tr>
+          <tr><td><strong>Transparency</strong> — Audit trail; others can replicate results</td><td><strong>Digital Footprint Optimization</strong> — Extend hardware life; green cloud providers</td></tr>
+          <tr><td><strong>Accuracy</strong> — Neither over- nor under-estimates; reasonable assurance</td><td><strong>Value Chain Engagement (Scope 3)</strong> — Work with suppliers; circular economy</td></tr>
+        </table>
+        <p><strong>How they work together:</strong> GHG accounting principles ensure that progress is measured credibly (the "thermometer"), while decarbonization practices are the actions that move the needle (the "treatment"). Without credible accounting, greenwashing is possible. Without action, accounting is meaningless.</p>
+        <div class="key-box"><strong>Hierarchy principle:</strong> Avoid → Reduce → Substitute → Offset (last resort). Offsetting is only for hard-to-abate residual emissions — not a substitute for genuine reduction.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card q4" onclick="toggleCard(this)">
+    <div class="q-header">
+      <div class="q-num">4e</div>
+      <div class="q-text">What are the major <strong>environmental risks</strong> facing businesses today? Discuss with a framework and provide a mitigation strategy for each category.</div>
+      <button class="q-toggle">▾</button>
+    </div>
+    <div class="q-answer">
+      <div class="ans-label">Model Answer</div>
+      <div class="ans-body">
+        <table class="diff-table">
+          <tr><th>Risk Category</th><th>Nature</th><th>Mitigation Strategy</th></tr>
+          <tr><td><strong>Operational</strong></td><td>Damage to buildings, factories, transport from extreme weather events.</td><td>Climate-resilient facility design; nature-based solutions (green roofs, wetlands for flood protection).</td></tr>
+          <tr><td><strong>Supply Chain</strong></td><td>Raw material shortages, logistics disruptions from droughts, floods, or resource scarcity.</td><td>Supply chain diversification; multiple sourcing locations; strategic reserves.</td></tr>
+          <tr><td><strong>Financial</strong></td><td>Increased insurance costs, asset devaluation, investment uncertainty as lenders price climate risk.</td><td>ESG reporting; climate scenario analysis; green finance to de-risk transition.</td></tr>
+          <tr><td><strong>Regulatory</strong></td><td>Stricter environmental laws, carbon pricing, mandatory ESG disclosure requirements.</td><td>Environmental Management Systems (ISO 14001); proactive compliance; lobbying for clear policy signals.</td></tr>
+          <tr><td><strong>Reputational</strong></td><td>Loss of consumer trust and investor confidence due to environmental failures or greenwashing.</td><td>Genuine CSR with verified sustainability claims; transparent ESG reporting; ethical leadership.</td></tr>
+        </table>
+        <div class="key-box"><strong>Key tools:</strong> Environmental Impact Assessment (EIA), Environmental Management Systems (EMS – ISO 14001), ESG reporting frameworks, and climate scenario analysis. These integrate environmental considerations into business decision-making — shifting from reactive to proactive resilience-building.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS / KEY TERMS -->
+<div id="flash" class="section">
+  <h2 class="q-section-title">🔑 Key Terms Flashcards</h2>
+  <p class="q-section-subtitle">Tap/click any card to reveal the definition. Master these for quick recall in the exam.</p>
+
+  <div class="flash-grid">
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Integrated Waste Management (IWM)</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">A holistic, systems-based approach managing all waste lifecycle stages — from generation and segregation to collection, treatment, recovery, and disposal — balancing environmental protection, public health, economic efficiency, and social acceptability.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Triple Bottom Line (TBL)</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">A framework measuring corporate performance across three pillars: People (social value), Planet (environmental value), and Profit (economic value). Sustainable value is found at their intersection.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Greenwashing</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">The practice of making misleading environmental claims or publishing sustainability reports without genuine ethical commitment or verified performance. Example: Volkswagen's "clean diesel" marketing.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Carbon Lock-in</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">When long-lived fossil fuel infrastructure creates long-term emissions commitments, making rapid decarbonization costly and difficult. Hard-to-abate sectors reinforce fossil reliance and delay the energy transition.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Capacity Factor</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Actual energy output divided by maximum possible output over a time period. Measures the utilization efficiency of a power plant. Nuclear and geothermal have high capacity factors; solar and wind have lower ones (weather-dependent).</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">LCOE (Levelized Cost of Energy)</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Lifetime cost per unit of electricity generated — includes capital, fuel, operations, and maintenance costs spread over the plant's lifetime. A benchmark comparison tool, but must be supplemented with grid integration and flexibility costs.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Anthropocentrism vs Ecocentrism</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Anthropocentrism: Nature is valuable because it serves humans. Biocentrism: All living beings have intrinsic value. Ecocentrism: Entire ecosystems have moral worth. These are the three main perspectives in environmental ethics.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Circular Economy</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">An economic system based on the reuse and regeneration of materials or products — especially as a means of continuing production sustainably. Moves from linear (take–make–dispose) to circular (reduce–reuse–recycle–regenerate) models.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Source Segregation</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Separating waste into distinct streams (organic, recyclables, hazardous, residual) at the point of generation. Considered the foundation of IWM — without it, downstream recovery and treatment options are severely compromised.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">ESG</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Environmental, Social, and Governance standards — a framework used by investors and regulators to evaluate a company's sustainability performance and ethical impact. ESG reporting enhances transparency and accountability.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Energy Trilemma</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">The policy challenge of optimizing three competing energy goals simultaneously: (1) Energy Security (reliable supply), (2) Energy Equity (affordable access), and (3) Environmental Sustainability (low emissions and ecological impact).</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Sustainable Infrastructure (Theis & Tomkin)</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Infrastructure designed to meet present needs without compromising future generations — integrating buildings, energy, transport, and water systems with ecological processes rather than working against them. Emphasizes flexibility, resilience, and systems thinking.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Green HRM</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Integrating environmental objectives into recruitment, training, performance evaluation, and employee engagement. Examples: hiring for sustainability competencies, training on energy efficiency, rewarding pro-environmental behavior.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">EIA (Environmental Impact Assessment)</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">A tool that evaluates potential environmental impacts of projects or decisions before implementation. Used to identify risks and inform mitigation strategies — a core component of proactive environmental risk management.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">SDG 7</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Sustainable Development Goal 7: "Ensure access to affordable, reliable, sustainable and modern energy for all." Covers electricity access, clean cooking, renewable energy share, energy efficiency, and international cooperation.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">SDG 11</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Sustainable Development Goal 11: Make cities and human settlements inclusive, safe, resilient, and sustainable. Key targets include affordable housing, sustainable transport, disaster risk reduction, and access to green spaces.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">SDG 12</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Sustainable Development Goal 12: Responsible Consumption and Production. Promotes decoupling economic growth from environmental degradation through cleaner production, sustainable supply chains, and informed consumer choices.</div>
+    </div>
+    <div class="flash-card" onclick="this.classList.toggle('flipped')">
+      <div class="flash-front">Leachate</div>
+      <div class="flash-hint">Tap to reveal</div>
+      <div class="flash-back">Liquid that has percolated through landfill waste, picking up dissolved and suspended materials. Highly toxic — can contaminate groundwater. Sanitary landfills use liner systems and collection pipes to capture and treat leachate.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;background:white;border:1px solid var(--gray-border);border-radius:14px;padding:1.2rem 1.4rem;">
+    <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:1.1rem;margin-bottom:0.8rem;">📋 Quick Recall: Real-World Examples to Use</h3>
+    <table class="diff-table">
+      <tr><th>Example</th><th>Best Used For</th></tr>
+      <tr><td><strong>Volkswagen Dieselgate</strong></td><td>Environmental ethics, greenwashing, CSR vs ethics, Kantian/utilitarian analysis, SDG 12 violation</td></tr>
+      <tr><td><strong>Engro Corporation (Pakistan)</strong></td><td>CSR in Pakistan, sustainable agriculture, SDG 12</td></tr>
+      <tr><td><strong>Nestlé Pakistan</strong></td><td>CSR in Pakistan, water stewardship, sustainable production</td></tr>
+      <tr><td><strong>IKEA</strong></td><td>Sustainable business model, circular economy, renewable energy</td></tr>
+      <tr><td><strong>Tesla</strong></td><td>Sustainable business model innovation, electrification, SDG 7</td></tr>
+      <tr><td><strong>Pakistan net-metering solar (4.9 GW)</strong></td><td>SDG 7, distributed solar, energy transition</td></tr>
+      <tr><td><strong>Islamabad landfill</strong></td><td>IWM, sanitary landfill, SDG 11, upstream recovery need</td></tr>
+      <tr><td><strong>Lahore/Islamabad MSW composition</strong></td><td>IWM, waste stream analysis, composting suitability</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = {overview:0, q1:1, q2:2, q3:3, q4:4, flash:5};
+  btns[map[id]].classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
